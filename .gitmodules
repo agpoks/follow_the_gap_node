@@ -1,0 +1,3 @@
+[submodule "FTG"]
+	path = FTG
+	url = git@github.com:agpoks/FTG.git

@@ -1,0 +1,36 @@
+ftg_node:
+  ros__parameters:
+
+    # ── LiDAR preprocessing ─────────────────────────────────────────────────
+    max_range:        10.0    # [m]   clip ranges beyond this; inf/NaN readings → max_range
+    min_range:        0.05    # [m]   below this is sensor noise → treated as max_range
+    # 150° (not 180°): excluding beams past ±75° prevents the car from choosing
+    # a gap that opens sharply to the side and leads it into the wall mid-corner.
+    fov_front_deg:    150.0   # [deg] symmetric front FOV
+
+    # ── Safety bubble ───────────────────────────────────────────────────────
+    # 0.50 m ≈ 2.5× half car-width (0.1 m).  The larger bubble zeros out more of
+    # the wall near a corner entry, so the gap boundary is pushed well clear of
+    # the inside wall before the widest-gap search begins.
+    bubble_radius:    0.50    # [m]   safety bubble radius
+
+    # ── Gap selection ───────────────────────────────────────────────────────
+    gap_threshold:    10      # [beams] minimum consecutive non-zero beams for a valid gap
+    # true  → aim at the geometric centre of the widest gap (safe, avoids corner cutting)
+    # false → aim at the furthest point in the gap (faster, more aggressive)
+    use_gap_center:   true
+
+    # ── Speed control ───────────────────────────────────────────────────────
+    speed_max:         2.0    # [m/s] tuning baseline — raise once the car holds the track
+    speed_min:         0.5    # [m/s] minimum speed while at maximum steering
+    steering_slow_deg: 10.0   # [deg] steer threshold below which speed stays at speed_max
+
+    # ── Steering ────────────────────────────────────────────────────────────
+    steering_gain:      0.9   # slightly below 1.0 to reduce overshoot into corners
+    steering_limit_deg: 25.0  # [deg] hard steering clamp (±)
+
+    # ── Topics ──────────────────────────────────────────────────────────────
+    # Defaults match the scuderia_gym_ros bridge topics when FTG is launched
+    # inside the sim namespace.  The sim_ftg.launch.py overrides these if needed.
+    topic_scan:  ego_racecar/scan   # sensor_msgs/LaserScan              (from sim)
+    topic_drive: ego_racecar/drive  # ackermann_msgs/AckermannDriveStamped (to sim)

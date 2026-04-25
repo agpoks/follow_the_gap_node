@@ -1,0 +1,11 @@
+[Window]
+title=FTG Parameter Tuning
+maximized=false
+
+[Plugins]
+plugin_count=1
+plugin_1/plugin=rqt_reconfigure/ReconfigurePlugin
+plugin_1/title=Dynamic Reconfigure
+
+[rqt_reconfigure/ReconfigurePlugin]
+filter=/ftg_node

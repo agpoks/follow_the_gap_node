@@ -1,0 +1,40 @@
+# ROS / colcon (built at workspace level, but ignore any in-package accidents)
+build/
+install/
+log/
+
+# CMake / build system
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
+CTestTestfile.cmake
+Testing/
+
+# Binaries / libraries
+*.o
+*.a
+*.so
+*.out
+*.exe
+
+# Python (launch files)
+__pycache__/
+*.py[cod]
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WSL Zone.Identifier files
+*.Identifier
+
+# Backup / temp
+*~
+*.swp
+*.swo
